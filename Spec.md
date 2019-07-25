@@ -52,7 +52,7 @@ First 100 type numbers are reserved for system types. It's likely that we will n
 This is a helper model that allow controlling where items can be stored. Of course a graphics card should be allowed to be stored in a shelf. However, you should be allowed to have a graphics card in a computer. I know, crazy. Right? You cab do that using `TypeStoredAt` (or the graphical user interface, it's simpler).
 
 | column | type | notes | description |
-|---|---|---|---|---|
+|---|---|---|---|
 | id | unsigned big integer | auto increment, primary key, not null | self explanatory? |
 | stored_type_id | unsigned big integer | references `types`.`id` | the type that should be allowed to stored on somewhere (from that example: graphics card) |
 | storage_type_id | unsigned big integer | references `types`.`id` | the type that the item may be stored on (from that example: computer) |
