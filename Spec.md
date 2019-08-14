@@ -25,7 +25,7 @@ In the new version, instead of item instances, item types and locations, the new
 |---|---|---|---|
 | id | unsigned big integer | auto increment, primary key, not null | self explanatory? |
 | parent | unsigned big integer | references `id` | references the parent type, required, for example `computer part <-- network card <-- (some specific network card model)`. required unless `system` is true |
-| name | json | [translatable string](#Translating), english not null | the primary display name for this item |
+| name | string | not null | the primary display name for this item |
 | system | boolean | not null, default false. | used for system-defined base fields. will not have a parent. if true, only modification that can be made is translating name (so no custom fields) |
 
 #### System types
@@ -44,7 +44,7 @@ First 100 type numbers are reserved for system types. It's likely that we will n
 |---|---|---|---|
 | id | unsigned big integer | auto increment, primary key, not null | self explanatory? |
 | type | unsigned big integer | references `types`.`id` | the type of this item |
-| name | json | [translatable string](#Translating) | a text identifier for this item |
+| name | string | not null | the primary display name for this item |
 | location | unsigned big integer | references `id` | the storage ("permanent") location for this item. should be a subtype of [system type Location](#System-types) or other type specified to be a storage for this type |
 
 ### TypeStoredAt
