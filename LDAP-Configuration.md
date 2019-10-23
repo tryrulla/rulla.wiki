@@ -8,7 +8,7 @@ Assuming you're using AD:
         "hosts": ["ad1.domain.com", "ad2.domain.com"],
         "port": 389,
         "version": 3,
-        "base_dn": "ou=domain,dc=domain,dc=com",
+        "base_dn": "ou=users,ou=domain,dc=domain,dc=com",
         "username": "someuserwithpermissions@domain.com",
         "password": "correct-horse-battery-stable",
         "schema": "Adldap\\Schemas\\ActiveDirectory",
@@ -25,6 +25,10 @@ The following options may also be specified:
         "Array of raw ldap filters to use",
         "See https://adldap2.github.io/Adldap2/#/searching?id=raw-filters for more details",
         "Defaults to empty array"
-    ]
+    ],
+    "groupSync": {
+        "allow syncing groups from ldap, key is Group CN": "and value is Rulla group id number (G0000012 would be 12)",
+        "cn=Some Group,ou=groups,ou=domain,dc=domain,dc=com": 12
+    }
 }
 ```
